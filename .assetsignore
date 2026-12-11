@@ -8,3 +8,7 @@ README-SECRET-SITES.md
 .git/
 .github/
 *.zip
+
+# Internal scripts and repository settings. Keep the leading slash: files with these names below /x/ are not affected.
+/scripts/
+/.gitignore

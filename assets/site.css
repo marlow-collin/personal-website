@@ -1,0 +1,145 @@
+/* Public portfolio: start page and 404 page. No script, no external files. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + .6rem);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+img,svg{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:#fff;color:#111;padding:.7rem 1rem}
+.skip:focus{left:0}
+small{font-size:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@font-face{font-family:"Instrument Sans";src:url("../fonts/InstrumentSans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#111214;--soft:#5A5D63;--line:#E2E4E6;--accent:#B93412;--gut:clamp(1.25rem,4vw,3rem);
+  --green:#1C7350;--blue:#205E96;--plum:#83407F;--amber:#8F5A08;--foot:#17191C;--bar:3rem}
+@media(prefers-color-scheme:dark){:root{--bg:#131416;--ink:#F0F0EE;--soft:#A7AAB0;--line:#2E3034;--accent:#FF8A66;
+  --green:#66C79C;--blue:#86B9EA;--plum:#D99AD5;--amber:#E3B04F;--foot:#1D1F22}}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif}
+.head,main,.in{max-width:1180px;margin:auto;padding-left:var(--gut);padding-right:var(--gut)}
+a{color:inherit;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* The header stays visible. Its negative offset lets the upper part scroll away, so it gets lower without any script. */
+.top{--up:1rem;position:sticky;top:calc(-1*var(--up));z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;column-gap:2rem;padding-top:var(--up)}
+.head a{text-decoration:none;display:flex;align-items:center;min-height:var(--bar)}
+.head .name{font-weight:600}
+.head nav{display:flex;column-gap:1.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}
+
+.hero{padding:clamp(2.6rem,6.5vw,5.2rem) 0 clamp(2.8rem,5.5vw,4.4rem)}
+h1{font-size:clamp(2.35rem,6.4vw,4.9rem);line-height:1.02;letter-spacing:-.04em;font-weight:600}
+.role{font-size:clamp(1.2rem,2.35vw,1.75rem);line-height:1.3;letter-spacing:-.015em;color:var(--soft);margin-top:.7rem}
+.intro{margin-top:clamp(1.8rem,3.6vw,2.7rem);max-width:40rem;font-size:1.1rem}
+.intro .links{margin-top:1.2rem}
+
+h2{font-size:1rem;font-weight:600;line-height:1.55}
+.wide{border-top:1px solid var(--line);padding:2.2rem 0 clamp(3rem,5vw,4.2rem)}
+.wide h2{margin-bottom:1.5rem}
+.row{display:grid;grid-template-columns:25% 1fr;padding:2.2rem 0 clamp(2.6rem,5vw,4rem);border-top:1px solid var(--line)}
+
+/* Cards: front and back share one grid cell. <details> turns the card in both directions, no script needed. */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,2.6vw,2.2rem)}
+.card{--c:var(--green);display:grid;position:relative}
+.phi3-marine-lora{--c:var(--blue)}.aido{--c:var(--plum)}.saliency-prediction{--c:var(--amber)}
+.front,.card details{grid-area:1/1;min-width:0}
+.front,.back{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.card:target .front,.card:target .back{border-color:var(--c)}
+.front{padding:0 1.5rem 1.35rem}
+.fig{margin:0 -1.5rem 1.2rem;padding:1.1rem 1.5rem;background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.fig svg{width:100%;max-width:30rem;margin:auto;font:18px "Instrument Sans",system-ui,sans-serif}
+.kind,.meta,.note,.org,.detail,.when,small{color:var(--soft);font-size:.92rem}
+.card .kind{color:var(--c)}
+.repo{position:relative}
+.card h3,.back-h{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:.15rem 0 .45rem}
+.note{margin-top:.3rem}
+.meta{margin:.7rem 0 1rem}
+.go{margin-top:auto;min-height:2.75rem;display:flex;align-items:center;padding-right:9rem}
+.card details{pointer-events:none}
+summary{pointer-events:auto;position:absolute;z-index:2;right:1.5rem;bottom:1.35rem;min-height:2.75rem;display:flex;align-items:center;padding:0 1rem;border:1px solid var(--c);border-radius:99px;color:var(--c);font-weight:600;font-size:.95rem;cursor:pointer;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+@media(hover:hover){summary:hover{background:color-mix(in srgb,var(--c) 12%,var(--bg))}}
+.c,[open] .o{display:none}
+[open] .c{display:inline}
+.card details::details-content{content-visibility:visible;height:100%}
+.back{height:100%;padding:1.5rem 1.5rem 1.35rem;background:color-mix(in srgb,var(--c) 8%,var(--bg));visibility:hidden}
+[open] .back{visibility:visible;pointer-events:auto}
+.back h4{font-size:.95rem;font-weight:600;margin-top:.95rem;color:var(--c)}
+.back .go{padding-top:1.1rem;min-height:3.85rem}
+.card:has([open]) .front{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .front,.back{backface-visibility:hidden;transition:transform .55s cubic-bezier(.45,.05,.25,1),visibility .55s}
+  .front,[open] .back{transform:perspective(1800px) rotateY(0deg)}
+  .back{transform:perspective(1800px) rotateY(-180deg)}
+  .card:has([open]) .front{transform:perspective(1800px) rotateY(180deg)}
+}
+
+/* Figures */
+.fig text{fill:var(--ink)}
+.fig .strong{font-weight:600}
+.fig .sub{font-size:17px;fill:var(--soft)}
+.fig .strong.hot,.fig .sub.hot{fill:var(--bg)}
+.b0{fill:#1C2622}.b1{fill:#2B3832}.b2{fill:#E9E3D3}.b3{fill:#C2483F}.b4{fill:#34835F}
+.ray0{stroke:#17191C;stroke-width:5;opacity:.5}.ray{stroke:#F4BE45;stroke-width:2.6}.cam{fill:var(--ink)}.lens{fill:#F4BE45}.hit{fill:#F4BE45;stroke:#17191C;stroke-width:2.5}
+.grid,.rule{stroke:color-mix(in srgb,var(--c) 28%,var(--bg))}
+.rule{stroke-dasharray:2 5}
+.move{stroke:var(--c);stroke-width:4}.old{fill:var(--bg);stroke:var(--c);stroke-width:2.5}.new{fill:var(--c)}
+.box{fill:var(--bg);stroke:var(--c);stroke-width:1.5}.box.hot{fill:var(--c)}
+.flow{fill:none;stroke:var(--ink);stroke-width:2;marker-end:url(#m1)}.flow.ret{stroke-dasharray:5 5}.tip{fill:var(--ink)}
+.sky{fill:color-mix(in srgb,var(--c) 20%,var(--bg))}.land{fill:color-mix(in srgb,var(--c) 48%,var(--bg))}.sun{fill:#F4BE45}.tree{fill:var(--green)}.wall{fill:var(--bg)}.dim{fill:var(--ink)}.spot{fill:#85888E}
+.night{fill:#1C2622}.h1{stop-color:#FFE9A8}.h2{stop-color:#F4BE45;stop-opacity:.75}.h3{stop-color:#F4BE45;stop-opacity:0}
+.step{fill:none;stroke:var(--ink);stroke-width:2}.open{fill:var(--bg);stroke:var(--c);stroke-width:2;stroke-dasharray:6 6}.fig .ask-big{font-size:58px;font-weight:600;fill:var(--c)}
+
+.small{display:grid;gap:1.3rem}
+.small li{display:grid;grid-template-columns:minmax(0,13rem) 1fr 11rem;gap:.2rem 2rem}
+.small h3,.entry h3{font-size:1.06rem;font-weight:600}
+.small .kind{text-align:right}
+.also{margin-top:1.4rem;color:var(--soft);font-size:.95rem}
+.entry{display:grid;grid-template-columns:8rem 1fr;gap:.2rem 2rem;margin-bottom:1.6rem}
+.entry:last-child{margin:0}
+.entry ul{margin-top:.6rem;display:grid;gap:.4rem;max-width:40rem}
+.when{line-height:1.8}
+.detail{margin-top:.3rem;max-width:40rem}
+.skills{display:grid;gap:.8rem}
+.skills div{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:.1rem 2rem}
+.skills dt{font-weight:600}
+.skills small{display:block}
+
+footer{background:var(--foot);color:#fff}
+footer .in{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem;padding-top:3.4rem;padding-bottom:1.8rem}
+footer h2{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;letter-spacing:-.035em}
+footer a:hover{color:#FF9E80}
+footer :focus-visible{outline-color:#FF9E80}
+.contact-links{margin-top:1rem;display:grid;gap:.5rem;overflow-wrap:anywhere}
+.contact-links span{display:inline-block;width:6rem;color:#B9BDC4}
+.foot{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;grid-column:1/-1;margin-top:1.6rem;font-size:.88rem;color:#B9BDC4}
+
+/* Text pages, currently the 404 page */
+.text{max-width:calc(43rem + 2*var(--gut));margin-left:max(0px,calc(50% - 590px));padding-top:clamp(2.4rem,6vw,4.5rem);padding-bottom:5rem}
+.text h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08}
+.text h2{font-size:1.15rem;margin-top:2.2rem}
+.text p{margin-top:.6rem;overflow-wrap:break-word}
+.text mark{background:#FFE08A;color:#111214;padding:0 .2em}
+.slim{padding-top:1.4rem;padding-bottom:1.4rem}.slim .foot{margin:0}
+
+@media(max-width:1000px){
+  .fig svg{font-size:21px}.fig .sub{font-size:19px}
+  .small li{grid-template-columns:1fr}
+  .small .kind{text-align:left}
+}
+@media(max-width:760px){
+  .row,.cards,.entry,.skills div,footer .in{grid-template-columns:minmax(0,1fr)}
+  .row{gap:1.2rem}
+  .front{padding:0 1.2rem 1.2rem}.fig{margin:0 -1.2rem 1.1rem;padding:1rem 1.2rem}.back{padding:1.2rem}summary{right:1.2rem;bottom:1.2rem}
+}
+@media(max-width:560px){
+  /* Two rows: the name scrolls away, the navigation stays. Keyboard focus on the name brings it back. */
+  :root{--bar:2.75rem}
+  .top{--up:2.5rem;font-size:1rem}.head{display:block;padding-top:0}.head .name{min-height:0;height:2.5rem;padding-top:.5rem}.head nav{justify-content:space-between;max-width:22rem}
+  .top:has(.name:focus-visible){top:0}
+}
+@media(max-width:480px){.fig{padding:.9rem .6rem}.contact-links span{display:block}}
+@media(max-width:380px){.go{padding-right:8.4rem;line-height:1.25}.contact-links span{display:block}}

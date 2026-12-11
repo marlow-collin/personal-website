@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#2A41B8"/>
-  <text x="32" y="33" fill="#FFFFFF" font-family="'IBM Plex Mono','Courier New',monospace" font-size="38" font-weight="500" text-anchor="middle" dominant-baseline="central">M</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.t{fill:#111214}.m{fill:#fff}@media(prefers-color-scheme:dark){.t{fill:#F0F0EE}.m{fill:#131416}}</style><rect class="t" width="32" height="32" rx="7"/><path class="m" transform="translate(5.5 6.25) scale(.02713)" d="M0 720V0H203L387 585L571 0H774V720H646V112L454 720H314L122 112V720z"/></svg>
